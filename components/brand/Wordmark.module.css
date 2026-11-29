@@ -1,0 +1,33 @@
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  color: var(--atlas-forest);
+  font-family: var(--atlas-font-display);
+  font-size: var(--wordmark-size, 1.5rem);
+  line-height: 1;
+}
+
+.mark {
+  width: 1.55em;
+  height: auto;
+  flex: none;
+}
+
+.text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.22em;
+  letter-spacing: -0.04em;
+  /* Optical: lift the x-height to the isotipo's center line. */
+  transform: translateY(-0.04em);
+}
+
+.relevo {
+  font-weight: 700;
+}
+
+.studio {
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}

@@ -1,0 +1,98 @@
+.section {
+  padding-block: var(--section-pad);
+}
+
+/* The two sentences of the thesis: the first quieter, the second carries the weight. */
+.thesisA {
+  display: block;
+  color: var(--atlas-moss);
+}
+
+.thesisB {
+  display: block;
+}
+
+.grid {
+  display: grid;
+  gap: var(--atlas-space-12);
+  margin-top: var(--atlas-space-12);
+}
+
+.body {
+  display: grid;
+  gap: var(--atlas-space-4);
+  max-width: 52ch;
+  font-size: var(--type-lead);
+  line-height: 1.5;
+  color: var(--atlas-ink);
+}
+
+.intro {
+  margin-bottom: var(--atlas-space-4);
+  color: var(--atlas-text-secondary);
+}
+
+.phrase {
+  display: grid;
+  gap: var(--atlas-space-2);
+  padding-block: var(--atlas-space-4) var(--atlas-space-5, 20px);
+  border-top: 1px solid var(--rule-soft);
+}
+
+.phrase:last-child {
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.quote {
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--atlas-forest);
+  quotes: "«" "»";
+  /* Hanging opening guillemet keeps the text edge clean. */
+  text-indent: -0.55em;
+}
+
+.tag {
+  color: var(--atlas-text-secondary);
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    margin-top: var(--atlas-space-16);
+  }
+
+  .phrases {
+    grid-column: 1 / -1;
+  }
+
+  .phrases ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+
+  .phrase:nth-last-child(2) {
+    border-bottom: 1px solid var(--rule-soft);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .phrase {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}

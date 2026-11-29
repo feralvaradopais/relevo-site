@@ -1,6 +1,8 @@
 # Relevo — Engineering & Creative Handoff v1
 Date: 2026-11-27. Fernando agreed to delegate original SVG illustrations, motion and responsive website execution to Claude Code. This is authorization to start the local homepage prototype after review of this handoff, not to publish or make commercial commitments. Julio alignment and production font licenses remain outstanding.
 
+> Update 2026-11-28: the prototype is built; see [Homepage Prototype Status v1](homepage-prototype-status-v1.md). Typography is now Schibsted Grotesk + IBM Plex Mono (free OFL), superseding the Söhne/Geist lines below.
+
 ## Start here
 Read AGENTS.md, context/homepage-narrative-v2.md, context/hero-direction-v1.md, design-system/atlas-v1/README.md, foundations/identity.md, foundations/typography.md and illustration-system.md (under atlas-v1). Review the current repository structure and package scripts before choosing an implementation path. Existing cinematic Scene Lab and Festa are historical; preserve them, do not port their creative constraints. Prefer existing useful tooling and a minimal dependency set. Next.js/TypeScript is a reasonable candidate if already present, not a newly mandated stack. No public deployment.
 
