@@ -2,7 +2,13 @@
 
 ## Current direction and precedence
 This repository owns website implementation; relevo-studio-os owns strategic context. Fernando selected Editorial Systems Atlas (A) on 2026-11-27. Commercial offer, positioning and scope remain pending joint founder alignment. No deployment or production identity is approved.
-Current prototype state (2026-11-28): [Homepage Prototype Status v1](context/homepage-prototype-status-v1.md).
+Current prototype state (2026-11-29): [Homepage Prototype Status v1](context/homepage-prototype-status-v1.md). Open strategic questions: [Strategy Brief — 2026-11-29](context/strategy-brief-2026-11-29.md). Lámina 02 is provisional and must be rethought from the full page journey.
+Fernando decided on 2026-11-28, after reviewing Julio's prospecting repo:
+- Relevo presents itself publicly as a broad systems studio, with no separate catalog landing page.
+- Atlas is the sole identity. It will replace everything currently on relevostudio.com, including the existing site's copy, fonts and double-o wordmark; deployment still needs explicit approval.
+- No Kheler.cl, Serchi, founder bios or other credentials appear on the site.
+- The sales method (public-data audits, per-prospect demos, paid diagnostic) is not published because it may change.
+- Public contact: hello@relevostudio.com.
 Read in order (start with [Engineering & Creative Handoff v1](context/engineering-creative-handoff-v1.md) for execution):
 1. [Brand & Website Direction v1](context/brand-and-website-direction-v1.md)
 2. [Homepage Narrative v2](context/homepage-narrative-v2.md) — current commercial copy and structure, superseding v1 narrative.
@@ -12,7 +18,7 @@ Read in order (start with [Engineering & Creative Handoff v1](context/engineerin
 The previous six-act cinematic direction, nine keyframes, Scene Lab milestone and mandatory Festa dark-first rules are historical, not current Atlas requirements. Preserve old files and assets; do not import historical tokens into Atlas previews. If conflicts remain, surface them rather than inventing approvals.
 
 ## Strategic and content guardrails
-Design intelligent operational systems, not a generic agency or technology catalog. Favor recognizable business problems, concrete demos, measurable outcomes and direct LATAM Spanish. Do not present Workieo, Serchi or Cauvia on the public homepage without approval, or invent corporate relationships. Relevo Engage is historical.
+Design intelligent operational systems, not a generic agency or technology catalog. Favor recognizable business problems, concrete demos, measurable outcomes and direct LATAM Spanish. Do not present Workieo, Serchi, Cauvia or Kheler.cl on the public site, or invent corporate relationships. Relevo Engage is historical.
 Relevo has no clients yet. No Jelou references, customer logo strips, testimonials, fabricated metrics or case studies. Use Systems Lab with accurate demo maturity labels. Custom Apps is the preferred public term, not software a medida. Explain capabilities separately from business domains. Use only authorized evidence. MixGreen is a proposal, not a paying client or verified deployment. Never publish names, logos, prospect metrics or proprietary information without approval. Label simulations and avoid unsupported savings, autonomous execution or ROI claims.
 
 ## Visual design and next milestone
@@ -21,7 +27,7 @@ The hero raster concept was endorsed visually; no editable design or responsive 
 Use semantic DOM, progressive enhancement, lightweight vector motion where adequate and reduced-motion static alternatives. No scroll hijacking or animation as a launch prerequisite. Keyboard navigation, readable contrast, mobile-first layout and working CTA are mandatory for production.
 
 ## Conversion and implementation
-Primary proposed conversion is lightweight operational discovery; offer direct accessible contact fallback. Ask about problem, people, tools, volume and desired outcome; propose a cautious hypothesis, then ask consent before collecting contact details. Do not imply working backend in prototypes.
+Primary proposed conversion is lightweight operational discovery that ends in an email draft to hello@relevostudio.com the visitor sends themself; hello@ is also the direct contact. Ask about problem, people, tools, volume and desired outcome; propose a cautious hypothesis, then ask consent before collecting contact details. Do not imply working backend in prototypes.
 Local homepage prototype is the next approved workstream after handoff review; start with hero, then extend. Do not implement out-of-scope pages or deploy without explicit approval. Do not assume budget, timeline, production font licenses or approval to modify historic assets. Never commit or deploy Klim test fonts or their trial-derived wordmark assets; use open fallback in public prototypes until licensed. Keep experiments isolated and avoid unnecessary dependencies.
 
 ## Historical reference

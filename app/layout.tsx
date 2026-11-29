@@ -18,7 +18,8 @@ const mono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: "Relevo Studio — Sistemas que trabajan para tu equipo",
-  description: "Estudio de sistemas con IA. Co-construimos contigo el software que trabaja para tu equipo.",
+  description:
+    "Co-construimos contigo los sistemas que trabajan para tu equipo: conectamos lo que ya tienes, construimos lo que falta y ponemos IA donde suma.",
   // Local prototype: keep out of indexes until a deployment is approved.
   robots: { index: false, follow: false },
 };

@@ -5,11 +5,11 @@ import { conversation as c } from "@/lib/content";
 import styles from "./Conversation.module.css";
 
 /*
- * Discovery prototype: one sentence, two questions, a cautious hypothesis,
- * then consent before any contact. Nothing leaves the browser; the copy says so.
+ * Discovery: one sentence, two questions, a cautious hypothesis,
+ * then an email draft the visitor sends themself. Nothing leaves the browser on its own.
  */
 
-type Step = 1 | 2 | 3 | 4;
+type Step = 1 | 2 | 3;
 
 const capabilityHint: Record<string, string> = {
   "el área comercial": "suele haber una oportunidad en conectar los canales por donde llegan pedidos y consultas con tu catálogo y tu ERP",
@@ -34,6 +34,20 @@ function hypothesis(area: string, team: string, tools: string[]) {
   if (team === c.teams[0]) parts.push("Con un equipo pequeño, conviene empezar por algo acotado que se note en el día a día.");
   if (team === c.teams[2]) parts.push("Con más de 20 personas, los permisos y la coordinación pesan tanto como la automatización.");
   return parts;
+}
+
+function mailto(area: string, pain: string, team: string, tools: string[]) {
+  const body = [
+    `En ${area}, lo que más nos quita tiempo es ${pain.trim().replace(/\.$/, "")}.`,
+    team ? `Somos ${team.toLowerCase()}.` : "",
+    tools.length ? `Hoy trabajamos con: ${tools.join(", ")}.` : "",
+    "",
+    "La primera hipótesis que me propuso su sitio:",
+    ...hypothesis(area, team, tools),
+  ]
+    .filter((l, i, all) => l !== "" || all[i - 1] !== "")
+    .join("\n");
+  return `mailto:${c.email}?subject=${encodeURIComponent(c.mailSubject)}&body=${encodeURIComponent(body)}`;
 }
 
 export function Conversation() {
@@ -80,7 +94,7 @@ export function Conversation() {
     <div className={styles.flow}>
       <ol className={styles.progress} aria-label="Pasos">
         {["Tu frase", "Contexto", "Hipótesis"].map((label, i) => (
-          <li key={label} data-state={step > i + 1 ? "done" : step === i + 1 || (step === 4 && i === 2) ? "current" : "todo"}>
+          <li key={label} data-state={step > i + 1 ? "done" : step === i + 1 ? "current" : "todo"}>
             <span className="annot">{String(i + 1).padStart(2, "0")}</span> {label}
           </li>
         ))}
@@ -172,7 +186,7 @@ export function Conversation() {
           </form>
         )}
 
-        {(step === 3 || step === 4) && (
+        {step === 3 && (
           <div className={styles.result}>
             <p className={`annot ${styles.resultLabel}`}>Primera hipótesis</p>
             <blockquote className={styles.echo}>
@@ -189,27 +203,15 @@ export function Conversation() {
               Es una primera hipótesis, no un diagnóstico. Para confirmarla habría que mirar juntos un caso real.
             </p>
 
-            {step === 3 ? (
-              <div className={styles.row}>
-                <button type="button" className={styles.primary} onClick={() => setStep(4)}>
-                  Quiero conversarlo
-                </button>
-                <button type="button" className={styles.secondary} onClick={restart}>
-                  Empezar de nuevo
-                </button>
-              </div>
-            ) : (
-              <div className={styles.consent}>
-                <p>
-                  En la versión publicada, aquí te pediríamos un correo para escribirte, solo con tu consentimiento y solo
-                  para esta conversación.
-                </p>
-                <p className={`annot ${styles.prototype}`}>{c.prototypeNote}</p>
-                <button type="button" className={styles.secondary} onClick={restart}>
-                  Empezar de nuevo
-                </button>
-              </div>
-            )}
+            <div className={styles.row}>
+              <a className={styles.primary} href={mailto(area, pain, team, tools)}>
+                {c.mailCta}
+              </a>
+              <button type="button" className={styles.secondary} onClick={restart}>
+                Empezar de nuevo
+              </button>
+            </div>
+            <p className={`annot ${styles.prototype}`}>{c.mailNote}</p>
           </div>
         )}
       </div>

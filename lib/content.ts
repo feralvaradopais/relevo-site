@@ -1,7 +1,7 @@
 /**
- * Homepage copy — Atlas v2 working draft (2026-11-28).
- * Substance from context/homepage-narrative-v2.md; voice rewritten in direct
- * LATAM Spanish, concrete over abstract. Pending review with Julio.
+ * Homepage copy — Atlas v2, voice pass of 2026-11-28.
+ * Relevo as a broad systems studio; the sales method is not published.
+ * Direct LATAM Spanish, concrete over abstract, no anglicisms where Spanish works.
  * Rules: no clients, metrics, logos, testimonials, case studies or names.
  * Every demo states its maturity honestly.
  */
@@ -33,7 +33,7 @@ export const hero = {
     description:
       "Diagrama conceptual. Un equipo de tres personas está quieto en el centro; alrededor, los anillos del sistema " +
       "llevan el trabajo y se lo entregan resuelto a cada una. El equipo va cambiando: ventas, operaciones y finanzas; " +
-      "e-commerce, logística y atención; revenue, producto y administración. En cada equipo, una tarea espera la aprobación " +
+      "e-commerce, logística y atención; compras, personas y gerencia. En cada equipo, una tarea espera la aprobación " +
       "de una persona antes de seguir. No representa una plataforma existente.",
     /*
      * Teams the figure cycles through. Each task index maps to a fixed person
@@ -58,11 +58,11 @@ export const hero = {
       },
       {
         people: [
-          { n: "01", name: "Revenue", detail: "Renueva a tiempo" },
-          { n: "02", name: "Producto", detail: "Prioriza con datos" },
-          { n: "03", name: "Administración", detail: "Firma, no persigue" },
+          { n: "01", name: "Compras", detail: "Repone a tiempo" },
+          { n: "02", name: "Personas", detail: "Aprueba sin planillas" },
+          { n: "03", name: "Gerencia", detail: "Decide con datos de hoy" },
         ],
-        tasks: ["Renovación", "Requisito", "Contrato", "Propuesta", "Feedback", "Gasto"],
+        tasks: ["Compra", "Vacaciones", "Reporte", "Proveedor", "Turno", "Presupuesto"],
       },
     ],
     legend: { team: "Tu equipo", work: "Trabajo del sistema" },
@@ -73,14 +73,16 @@ export const hero = {
 export const problem = {
   id: "problema",
   folio: "02",
-  kicker: "El problema",
-  title: ["Construir software nunca ha sido tan accesible.", "Construir el software correcto sigue siendo un desafío."],
-  phrasesIntro: "¿Te suena?",
-  phrases: [
-    { quote: "Lo copio del correo al sistema, todos los días.", tag: "Trabajo repetitivo" },
-    { quote: "¿Quién tiene la última versión del Excel?", tag: "Información fragmentada" },
-    { quote: "Nos enteramos a fin de mes.", tag: "Decisiones tardías" },
-    { quote: "Si él se va de vacaciones, eso se detiene.", tag: "Capacidad limitada" },
+  kicker: "Lo que no se ve",
+  title: ["Tu empresa funciona.", "Pero demasiado trabajo todavía depende de alguien."],
+  /** Lám. 02: what people say, corrected in the margin with what is really going on. */
+  heard: "¿Te suena?",
+  real: "Lo que de verdad pasa",
+  pairs: [
+    { quote: "¿Cuál es el precio bueno?", real: "El mismo dato dice cosas distintas según dónde lo mires." },
+    { quote: "Eso está en algún correo.", real: "La información está escrita para personas, no para sistemas." },
+    { quote: "Lo copio del correo al sistema, todos los días.", real: "Las conexiones entre tus sistemas son personas." },
+    { quote: "Nos enteramos por el reclamo.", real: "El error lo descubre el cliente, y tarde." },
   ],
 } as const;
 
@@ -89,7 +91,7 @@ export const vision = {
   folio: "03",
   kicker: "Visión",
   title: "No necesitas convertirte en una empresa tecnológica para operar como una.",
-  body: "Conectamos lo que ya tienes, ponemos IA donde suma y dejamos las decisiones en manos de tu equipo.",
+  body: "La IA no ordena una operación desordenada: la amplifica. Por eso partimos por la base y dejamos las decisiones en tu equipo.",
   figure: {
     number: "Lám. 03",
     caption: "Arquitectura de una operación",
@@ -111,7 +113,7 @@ export const solutions = {
   folio: "04",
   kicker: "Soluciones",
   title: "Tu empresa es única. Sus herramientas también pueden serlo.",
-  body: "Cómo construimos, cruzado con qué resolvemos.",
+  body: "Cuatro formas de construir, en cuatro áreas de tu empresa.",
   note: "Ejemplos, no productos cerrados. Si algo que ya existe te sirve mejor, te lo diremos.",
   capabilities: [
     { code: "A01", name: "Automatización inteligente" },
@@ -200,7 +202,7 @@ export const method = {
       name: "Diseñamos",
       cells: [
         "Alcance, permisos y cómo medir",
-        "Una propuesta y una línea base",
+        "Una propuesta con alcance y plazos",
         "Qué entra y quién aprueba",
       ],
     },
@@ -231,8 +233,8 @@ export const studio = {
   kicker: "Estudio",
   title: "Una nota antes de empezar.",
   letter: [
-    "La tecnología debería adaptarse a cómo trabaja una empresa, y no al revés.",
-    "Por eso miramos el trabajo real antes de hablar de herramientas. Y si algo que ya existe te sirve, te lo decimos.",
+    "Relevo viene del latín relevare: hacer ligero lo que pesa.",
+    "Eso buscamos en cada sistema. Que la tecnología cargue con lo repetitivo, y tu equipo, con las decisiones.",
   ],
   signature: "— Relevo Studio",
   principles: [
@@ -252,6 +254,8 @@ export const conversation = {
   areas: ["el área comercial", "operaciones", "la gestión de personas", "finanzas y administración", "otra área"],
   teams: ["1 a 5 personas", "6 a 20 personas", "Más de 20"],
   tools: ["Excel o Sheets", "WhatsApp", "Correo", "ERP", "CRM", "Papel"],
-  prototypeNote: "Prototipo local: el envío aún no está conectado. Nada de lo que escribas sale de tu navegador.",
-  directContact: "Contacto directo: dirección pendiente de definir.",
+  email: "hello@relevostudio.com",
+  mailCta: "Escríbenos con esto",
+  mailNote: "Se abre tu correo con este borrador. Nada se envía hasta que tú lo mandes.",
+  mailSubject: "Conversemos sobre mi operación",
 } as const;

@@ -44,6 +44,19 @@
   color: var(--atlas-ink);
 }
 
+.mail {
+  justify-self: start;
+  font-size: 1.0625rem;
+  color: var(--atlas-forest);
+  text-decoration: underline;
+  text-decoration-color: var(--atlas-sage);
+  text-underline-offset: 6px;
+}
+
+.mail:hover {
+  text-decoration-color: currentColor;
+}
+
 /* ---------- Flow ---------- */
 .progress {
   display: flex;
@@ -189,6 +202,9 @@
 }
 
 .primary {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
   border: 1px solid var(--atlas-forest);
   background: var(--atlas-forest);
   color: var(--atlas-on-action);

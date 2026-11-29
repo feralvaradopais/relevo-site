@@ -13,8 +13,10 @@ export function ConversationSection() {
             <p className={styles.lead}>{c.body}</p>
           </SectionHead>
           <p className={styles.direct}>
-            <span className="annot">Prefieres escribir directo</span>
-            <span>{c.directContact}</span>
+            <span className="annot">¿Prefieres escribir directo?</span>
+            <a className={styles.mail} href={`mailto:${c.email}`}>
+              {c.email}
+            </a>
           </p>
         </div>
         <Conversation />

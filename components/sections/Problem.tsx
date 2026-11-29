@@ -1,8 +1,14 @@
 import { problem } from "@/lib/content";
 import { SectionHead } from "@/components/site/SectionHead";
+import { Correction } from "./Correction";
 import styles from "./Problem.module.css";
 
-/** A typographic plate: the thesis set large, then the phrases everyone recognises. */
+/**
+ * Lám. 02 — the thesis set large, then the phrases everyone recognises,
+ * corrected like a proof: each one struck through, with what is really going
+ * on written in the margin. Rendered corrected; Correction only adds the
+ * marking-up when motion is allowed.
+ */
 export function Problem() {
   const p = problem;
   return (
@@ -19,21 +25,32 @@ export function Problem() {
         }
       />
 
-      <div className={styles.grid}>
-        <div className={styles.phrases}>
-          <p className={`annot ${styles.intro}`}>{p.phrasesIntro}</p>
-          <ul>
-            {p.phrases.map((ph, i) => (
-              <li key={ph.tag} className={styles.phrase} style={{ "--i": i } as React.CSSProperties}>
-                <q className={styles.quote}>{ph.quote}</q>
-                <span className={`annot ${styles.tag}`}>
-                  <span aria-hidden="true">→ </span>
-                  {ph.tag}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <div className={styles.proof}>
+        <Correction />
+        <p className={`annot ${styles.colHead}`} aria-hidden="true">
+          <span>{p.heard}</span>
+          <span className={styles.colReal}>{p.real}</span>
+        </p>
+        <p className="sr-only">{p.heard}</p>
+        <ol className={styles.pairs}>
+          {p.pairs.map((pair, i) => (
+            <li key={pair.quote} className={styles.pair} data-pair="">
+              <span className={`annot ${styles.num}`} aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <p className={styles.heard}>
+                <q className={styles.quote}>
+                  <span className={styles.strike}>{pair.quote}</span>
+                </q>
+              </p>
+              <p className={styles.real}>
+                <span className="sr-only">{p.real}: </span>
+                <span className={styles.mark} aria-hidden="true" />
+                {pair.real}
+              </p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
