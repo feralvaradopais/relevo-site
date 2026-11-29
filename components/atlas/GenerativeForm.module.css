@@ -1,0 +1,12 @@
+.form {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.line {
+  fill: none;
+  stroke: var(--atlas-moss);
+  stroke-width: 0.75;
+  vector-effect: non-scaling-stroke;
+}

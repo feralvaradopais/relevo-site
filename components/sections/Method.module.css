@@ -1,0 +1,187 @@
+.section {
+  padding-block: var(--section-pad);
+}
+
+.lead {
+  max-width: 56ch;
+  font-size: var(--type-lead);
+  line-height: 1.5;
+  color: var(--atlas-ink);
+}
+
+.book {
+  position: relative;
+  margin-top: var(--atlas-space-12);
+}
+
+.rowLabels {
+  display: none;
+}
+
+.stages {
+  display: grid;
+  gap: 0;
+}
+
+.stage {
+  padding-block: var(--atlas-space-6);
+  border-top: 1px solid var(--rule-strong);
+}
+
+.stageHead {
+  display: flex;
+  align-items: center;
+  gap: var(--atlas-space-3);
+  margin-bottom: var(--atlas-space-4);
+}
+
+.stageNum {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--atlas-forest);
+  color: var(--atlas-on-action);
+  font-family: var(--atlas-font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.stageName {
+  font-size: var(--type-h3);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--atlas-forest);
+}
+
+.cells {
+  display: grid;
+  gap: var(--atlas-space-4);
+  margin: 0;
+}
+
+.cell {
+  display: grid;
+  gap: var(--atlas-space-1);
+}
+
+.cell dd {
+  margin: 0;
+  color: var(--atlas-ink);
+  line-height: 1.5;
+}
+
+.cellLabel {
+  color: var(--atlas-text-secondary);
+}
+
+.cell[data-row="2"] dd {
+  font-weight: 600;
+  color: var(--atlas-forest);
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+}
+
+/* Desktop: a 4-column notebook with shared row labels and the stepped route above. */
+@media (min-width: 1024px) {
+  .book {
+    display: grid;
+    grid-template-columns: 8.5rem repeat(4, minmax(0, 1fr));
+    grid-template-rows: auto auto auto auto;
+    column-gap: var(--gutter);
+    padding-top: 96px;
+  }
+
+  .rowLabels {
+    display: grid;
+    grid-row: 1 / span 4;
+    grid-template-rows: subgrid;
+    color: var(--atlas-text-secondary);
+  }
+
+  .rowLabels li {
+    padding-top: var(--atlas-space-4);
+    border-top: 1px solid var(--rule-soft);
+  }
+
+  .rowLabels li:first-child {
+    border-top: 0;
+  }
+
+  .stages {
+    display: contents;
+  }
+
+  .stage {
+    position: relative;
+    display: grid;
+    grid-row: 1 / span 4;
+    grid-template-rows: subgrid;
+    padding: 0;
+    border: 0;
+  }
+
+  /* Stepped route (Series B06): each stage one step higher, with a stem down to its node. */
+  .stage::before {
+    --rise: calc(28px + var(--i) * 18px);
+    content: "";
+    position: absolute;
+    top: calc(-1 * var(--rise));
+    height: var(--rise);
+    left: 16px;
+    right: calc(-1 * var(--gutter) - 16px);
+    border-top: 1.25px solid var(--atlas-forest);
+    border-left: 1.25px solid var(--atlas-forest);
+    pointer-events: none;
+  }
+
+  .stage:last-child::before {
+    right: 0;
+  }
+
+  .stageHead {
+    margin: 0;
+    padding-bottom: var(--atlas-space-6);
+  }
+
+  .cells {
+    display: contents;
+  }
+
+  .cell {
+    padding: var(--atlas-space-4) 0 var(--atlas-space-6);
+    border-top: 1px solid var(--rule-soft);
+  }
+
+  .cellLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .stage::before {
+        clip-path: inset(0 100% 0 0);
+        animation: draw linear both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 40%;
+      }
+    }
+  }
+}
+
+@keyframes draw {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}

@@ -1,3 +1,27 @@
 .DS_Store
 *.zip
 .impeccable/
+
+# Atlas visual references: internal-only, never commit (trial-font specimens, raster concepts)
+design-system/atlas-v1/reference/
+.local-references/
+
+# Next.js prototype
+/node_modules
+/.next
+/out
+*.tsbuildinfo
+next-env.d.ts
+
+# Local review screenshots
+/review/
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# Remotion
+/video/node_modules/
+/video/out/

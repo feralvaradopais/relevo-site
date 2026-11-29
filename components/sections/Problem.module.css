@@ -1,0 +1,179 @@
+.section {
+  padding-block: var(--section-pad);
+}
+
+/* The first sentence, quieter; the second carries the weight. */
+.thesisA {
+  display: block;
+  color: var(--atlas-moss);
+}
+
+.thesisB {
+  display: block;
+}
+
+/* ---------- The proof: phrase struck, cause in the margin ---------- */
+.proof {
+  margin-top: var(--atlas-space-12);
+}
+
+.colHead {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  padding-bottom: var(--atlas-space-3);
+  color: var(--atlas-text-secondary);
+}
+
+.colHead > span:first-child {
+  grid-column: 2;
+}
+
+.colReal {
+  display: none;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  row-gap: var(--atlas-space-3);
+  align-items: baseline;
+  padding-block: var(--atlas-space-5, 20px) var(--atlas-space-6, 24px);
+  border-top: 1px solid var(--rule-soft);
+}
+
+.pair:last-child {
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.num {
+  grid-row: 1;
+  color: var(--atlas-text-secondary);
+}
+
+.heard,
+.real {
+  grid-column: 2;
+  margin: 0;
+}
+
+.heard {
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--atlas-text-secondary);
+  /* Hanging opening guillemet keeps the text edge clean. */
+  text-indent: -0.55em;
+}
+
+.quote {
+  quotes: "«" "»";
+}
+
+/* The editor's line: a background on the inline run, so it follows the text across lines. */
+.strike {
+  background-image: linear-gradient(var(--atlas-moss), var(--atlas-moss));
+  background-repeat: no-repeat;
+  background-position: 0 58%;
+  background-size: 100% 1.5px;
+}
+
+.real {
+  font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--atlas-forest);
+  text-wrap: balance;
+}
+
+/* A short leader from the struck phrase to its correction. */
+.mark {
+  display: inline-block;
+  width: 20px;
+  height: 1px;
+  margin-right: var(--atlas-space-3);
+  vertical-align: 0.3em;
+  background: var(--atlas-forest);
+  transform-origin: left center;
+}
+
+@media (min-width: 1024px) {
+  .proof {
+    margin-top: var(--atlas-space-16);
+  }
+
+  .colHead,
+  .pair {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+
+  .colHead > span:first-child,
+  .heard {
+    grid-column: 2 / span 6;
+  }
+
+  .colReal {
+    display: block;
+    grid-column: 8 / -1;
+    grid-row: 1;
+  }
+
+  .num {
+    grid-column: 1;
+  }
+
+  .real {
+    grid-column: 8 / -1;
+    grid-row: 1;
+  }
+
+  .pair {
+    padding-block: var(--atlas-space-6, 24px) var(--atlas-space-8);
+  }
+}
+
+/* ==========================================================================
+ * Marking-up, set up by Correction only when motion is allowed. Armed shows
+ * the phrase clean; play strikes it, then writes the cause in the margin.
+ * ========================================================================== */
+.pair[data-armed] .heard {
+  color: var(--atlas-forest);
+  transition: color 600ms var(--atlas-ease) 650ms;
+}
+
+.pair[data-armed] .strike {
+  background-size: 0% 1.5px;
+  transition: background-size 750ms cubic-bezier(0.65, 0, 0.35, 1) 150ms;
+}
+
+.pair[data-armed] .mark {
+  transform: scaleX(0);
+  transition: transform 400ms var(--atlas-ease) 800ms;
+}
+
+.pair[data-armed] .real {
+  opacity: 0;
+  translate: -6px 0;
+  transition:
+    opacity 600ms var(--atlas-ease) 900ms,
+    translate 600ms var(--atlas-ease) 900ms;
+}
+
+.pair[data-armed][data-play] .heard {
+  color: var(--atlas-text-secondary);
+}
+
+.pair[data-armed][data-play] .strike {
+  background-size: 100% 1.5px;
+}
+
+.pair[data-armed][data-play] .mark {
+  transform: scaleX(1);
+}
+
+.pair[data-armed][data-play] .real {
+  opacity: 1;
+  translate: 0 0;
+}

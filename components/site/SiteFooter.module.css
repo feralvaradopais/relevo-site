@@ -1,0 +1,115 @@
+.footer {
+  padding-block: var(--atlas-space-12) var(--atlas-space-8);
+}
+
+.inner {
+  display: grid;
+  gap: var(--atlas-space-12);
+  position: relative;
+  padding-top: var(--atlas-space-8);
+}
+
+.inner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--page-margin);
+  right: var(--page-margin);
+  height: 1px;
+  background: var(--rule-strong);
+}
+
+.top {
+  display: grid;
+  gap: var(--atlas-space-8);
+}
+
+.brand {
+  --wordmark-size: 1.25rem;
+  justify-self: start;
+  text-decoration: none;
+}
+
+.index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--gutter);
+}
+
+.index a {
+  display: flex;
+  align-items: baseline;
+  gap: var(--atlas-space-3);
+  min-height: 44px;
+  padding-block: var(--atlas-space-3);
+  border-top: 1px solid var(--rule-soft);
+  font-size: 0.9375rem;
+  color: var(--atlas-ink);
+  text-decoration: none;
+}
+
+.index a .annot {
+  color: var(--atlas-text-secondary);
+  min-width: 4.5em;
+}
+
+.index a:hover {
+  color: var(--atlas-forest);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.colophon {
+  display: grid;
+  gap: var(--atlas-space-3);
+  max-width: 60ch;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--atlas-text-secondary);
+}
+
+.colTitle {
+  color: var(--atlas-ink);
+}
+
+.hint kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 0.35em;
+  border: 1px solid var(--atlas-control-border);
+  border-radius: 3px;
+  font-family: var(--atlas-font-mono);
+  font-size: 0.75rem;
+  text-align: center;
+  color: var(--atlas-ink);
+}
+
+.note {
+  color: var(--atlas-text-secondary);
+}
+
+@media (min-width: 1024px) {
+  .top {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+
+  .brand {
+    grid-column: 1 / span 4;
+  }
+
+  .top nav {
+    grid-column: 7 / -1;
+  }
+
+  .colophon {
+    margin-left: calc((100% + var(--gutter)) / 12 * 6);
+  }
+}
+
+/* The keyboard hint only matters where there is a keyboard. */
+@media (hover: none) {
+  .hint {
+    display: none;
+  }
+}

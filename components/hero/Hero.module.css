@@ -1,0 +1,212 @@
+.hero {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: var(--atlas-space-12);
+  padding-top: var(--atlas-space-8);
+  padding-bottom: var(--atlas-space-16);
+}
+
+.narrative,
+.visual {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+/* The lead-in rests on a datum line and reads straight into the headline. */
+.studio {
+  position: relative;
+  margin-bottom: var(--atlas-space-5, 20px);
+  padding-bottom: 9px;
+  /* Same voice as the plate annotations (Lám. 01 — …). */
+  font-family: var(--atlas-font-mono);
+  font-size: clamp(0.75rem, 0.7rem + 0.2vw, 0.875rem);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--atlas-ink);
+}
+
+.studio::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--rule-strong);
+}
+
+.title {
+  font-family: var(--atlas-font-display);
+  /* Longest line ("Sistemas que") is 6.10em in Geist Bold; size tracks the available measure. */
+  font-size: clamp(2.8rem, 0.68rem + 10.7vw, 5.375rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  color: var(--atlas-forest);
+}
+
+.line {
+  display: block;
+}
+
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--atlas-space-2) var(--atlas-space-8);
+  margin-top: var(--atlas-space-8);
+}
+
+@media (max-width: 767px) {
+  .actions {
+    align-items: stretch;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    padding-top: var(--atlas-space-12);
+    padding-bottom: var(--atlas-space-24);
+  }
+
+  .narrative {
+    grid-column: 1 / span 7;
+  }
+
+  .actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .actions > * {
+    width: auto;
+  }
+}
+
+/* Desktop 5 / 7 editorial split with a column rule. */
+@media (min-width: 1024px) {
+  .hero {
+    /*
+     * The figure's geometry, known from the grid: 7 of 12 columns minus the
+     * column padding. The datum sits on the "01 Ventas" label rule
+     * (y = 104/640 of a 4:5 canvas = 0.13 W; label starts at x = 16/800 W).
+     */
+    container-type: inline-size;
+    --pad: var(--atlas-space-12);
+    --narrative-w: calc((100cqi - 11 * var(--gutter)) / 12 * 5 + 4 * var(--gutter));
+    --fig-w: calc((100cqi - 11 * var(--gutter)) / 12 * 7 + 6 * var(--gutter) - var(--pad));
+    --datum: calc(var(--fig-w) * 0.13);
+    --label-x: calc(var(--fig-w) * 0.02 + 1px);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-content: center;
+    align-items: stretch;
+    min-height: min(calc(100svh - var(--header-h)), 920px);
+    padding-top: var(--atlas-space-12);
+    padding-bottom: var(--atlas-space-16);
+  }
+
+  .narrative {
+    grid-column: 1 / span 5;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Lead-in: its rule is the datum, continuous with the figure's first label. */
+  .studio {
+    position: absolute;
+    top: var(--datum);
+    left: 0;
+    margin: 0;
+    transform: translateY(-100%);
+  }
+
+  /* From the lead-in across the gutter and column rule to the label's rule. */
+  .studio::after {
+    right: auto;
+    width: calc(var(--narrative-w) + var(--gutter) + var(--pad) + var(--label-x));
+  }
+
+  /* Junction where the datum crosses the column rule. */
+  .studio::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: calc(var(--narrative-w) + var(--gutter));
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--atlas-forest);
+    transform: translate(-50%, 50%);
+  }
+
+  .title {
+    margin-top: calc(var(--datum) + var(--atlas-space-5, 20px));
+  }
+
+  .actions {
+    margin-top: auto;
+    padding-top: var(--atlas-space-8);
+  }
+
+  .visual {
+    grid-column: 6 / -1;
+    padding-left: var(--pad);
+    border-left: 1px solid var(--rule-soft);
+  }
+
+  .title {
+    /* 5-column measure ≈ 0.3704vw − 14px, divided by ~6.25em for the longest line. */
+    font-size: clamp(3.6rem, 5.92vw - 3px, 5.375rem);
+    line-height: 1.02;
+  }
+}
+
+/* Below ~1115px the figure is ≤ 520px wide and uses its compact labels
+ * (rule at y = 120/640, x = 8/800): the datum follows them. */
+@media (min-width: 1024px) and (max-width: 1115px) {
+  .hero {
+    --datum: calc(var(--fig-w) * 0.15);
+    --label-x: calc(var(--fig-w) * 0.01 + 1px);
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero {
+    --pad: var(--atlas-space-16);
+  }
+}
+
+/* The datum draws from the lead-in to the figure as its labels arrive. */
+@media (prefers-reduced-motion: no-preference) {
+  .studio::after {
+    transform-origin: left;
+    animation: datum 1100ms var(--atlas-ease) both;
+    animation-delay: 500ms;
+  }
+
+  .studio::before {
+    animation: junction 400ms var(--atlas-ease) both;
+    animation-delay: 1050ms;
+  }
+}
+
+@keyframes datum {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes junction {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 50%) scale(0);
+  }
+}

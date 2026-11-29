@@ -1,0 +1,46 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  height: 100%;
+}
+
+.cols span {
+  background: color-mix(in srgb, #c0392b 9%, transparent);
+  border-inline: 1px solid color-mix(in srgb, #c0392b 30%, transparent);
+}
+
+.cols span:nth-child(n + 5) {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .cols {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .cols span:nth-child(n + 5) {
+    display: block;
+  }
+
+  .cols span:nth-child(n + 9) {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cols {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .cols span:nth-child(n + 9) {
+    display: block;
+  }
+}

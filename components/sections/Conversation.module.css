@@ -1,0 +1,338 @@
+.section {
+  padding-block: var(--section-pad);
+}
+
+.grid {
+  display: grid;
+  gap: var(--atlas-space-12);
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+
+  .intro {
+    grid-column: 1 / span 5;
+  }
+
+  .flow {
+    grid-column: 7 / -1;
+    padding-top: calc(var(--atlas-space-12) + var(--atlas-space-3));
+  }
+}
+
+.lead {
+  max-width: 48ch;
+  font-size: var(--type-lead);
+  line-height: 1.5;
+  color: var(--atlas-ink);
+}
+
+.direct {
+  display: grid;
+  gap: var(--atlas-space-1);
+  margin-top: var(--atlas-space-8);
+  padding-top: var(--atlas-space-4);
+  border-top: 1px solid var(--rule-soft);
+  font-size: 0.9375rem;
+  color: var(--atlas-text-secondary);
+}
+
+.direct .annot {
+  color: var(--atlas-ink);
+}
+
+.mail {
+  justify-self: start;
+  font-size: 1.0625rem;
+  color: var(--atlas-forest);
+  text-decoration: underline;
+  text-decoration-color: var(--atlas-sage);
+  text-underline-offset: 6px;
+}
+
+.mail:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ---------- Flow ---------- */
+.progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--atlas-space-2) var(--atlas-space-6);
+  padding-bottom: var(--atlas-space-4);
+  border-bottom: 1px solid var(--rule-strong);
+  font-size: 0.875rem;
+  color: var(--atlas-text-secondary);
+}
+
+.progress li[data-state="current"] {
+  color: var(--atlas-forest);
+  font-weight: 600;
+}
+
+.progress li[data-state="done"] {
+  color: var(--atlas-ink);
+}
+
+.stage {
+  padding-top: var(--atlas-space-8);
+  outline: none;
+}
+
+.stage:focus-visible {
+  outline: 2px solid var(--atlas-focus);
+  outline-offset: 8px;
+}
+
+.sentenceForm,
+.contextForm,
+.result {
+  display: grid;
+  gap: var(--atlas-space-8);
+  justify-items: start;
+}
+
+/* The fill-in-the-blank sentence: typography first, fields inside the line. */
+.sentence {
+  font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.025em;
+  color: var(--atlas-forest);
+}
+
+.select,
+.blank {
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--atlas-ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid var(--atlas-forest);
+  border-radius: 0;
+  padding: 0 0.1em;
+  min-height: 44px;
+}
+
+.select {
+  appearance: none;
+  white-space: normal;
+  padding-right: 1.1em;
+  background-image: linear-gradient(45deg, transparent 50%, var(--atlas-forest) 50%),
+    linear-gradient(-45deg, transparent 50%, var(--atlas-forest) 50%);
+  background-position: calc(100% - 0.55em) 55%, calc(100% - 0.3em) 55%;
+  background-size: 0.25em 0.25em;
+  background-repeat: no-repeat;
+  cursor: pointer;
+  max-width: 100%;
+}
+
+.grid > * {
+  min-width: 0;
+}
+
+/* Keep "En [área]," together where there is room; let it break on narrow phones. */
+@media (min-width: 480px) {
+  .keep {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 479px) {
+  .select {
+    width: 100%;
+  }
+}
+
+.blankRow {
+  width: 100%;
+}
+
+.blank {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  resize: none;
+  field-sizing: content;
+  min-height: calc(2 * 1.4em + 8px);
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
+  font-weight: 500;
+  line-height: 1.4;
+  padding: 4px 0.1em;
+  /* Ruled like a notebook line. */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(1.4em - 1px),
+    var(--rule-soft) calc(1.4em - 1px),
+    var(--rule-soft) 1.4em
+  );
+  background-position: 0 4px;
+}
+
+.blank::placeholder {
+  color: color-mix(in srgb, var(--atlas-text-secondary) 70%, var(--atlas-paper));
+}
+
+.select:focus-visible,
+.blank:focus-visible {
+  outline: none;
+  border-bottom-color: var(--atlas-ink);
+  background-color: var(--atlas-mist);
+}
+
+.error {
+  color: var(--atlas-error);
+  font-size: 0.9375rem;
+}
+
+.primary,
+.secondary {
+  min-height: 48px;
+  padding: 0 var(--atlas-space-6);
+  border-radius: var(--atlas-radius-control);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 180ms var(--atlas-ease);
+}
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  border: 1px solid var(--atlas-forest);
+  background: var(--atlas-forest);
+  color: var(--atlas-on-action);
+}
+
+.primary:hover {
+  background: var(--atlas-ink);
+}
+
+.secondary {
+  border: 1px solid var(--atlas-control-border);
+  background: transparent;
+  color: var(--atlas-ink);
+}
+
+.secondary:hover {
+  background: var(--atlas-mist);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--atlas-space-3);
+}
+
+.fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.legend {
+  padding: 0;
+  margin-bottom: var(--atlas-space-4);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--atlas-forest);
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--atlas-space-2);
+}
+
+.option {
+  position: relative;
+  display: inline-flex;
+}
+
+.option input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.option span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--atlas-space-4);
+  border: 1px solid var(--atlas-control-border);
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  color: var(--atlas-ink);
+  transition: background-color 180ms var(--atlas-ease), color 180ms var(--atlas-ease);
+}
+
+.option input:checked + span {
+  background: var(--atlas-forest);
+  border-color: var(--atlas-forest);
+  color: var(--atlas-on-action);
+}
+
+.option input:focus-visible + span {
+  outline: 2px solid var(--atlas-focus);
+  outline-offset: 3px;
+}
+
+.option:hover span {
+  border-color: var(--atlas-forest);
+}
+
+.resultLabel {
+  color: var(--atlas-text-secondary);
+}
+
+.echo {
+  margin: 0;
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--atlas-forest);
+  text-indent: -0.5em;
+}
+
+.hypothesis {
+  display: grid;
+  gap: var(--atlas-space-3);
+  max-width: 56ch;
+  padding-left: var(--atlas-space-4);
+  border-left: 2px solid var(--atlas-forest);
+  color: var(--atlas-ink);
+}
+
+.caveat {
+  font-size: 0.9375rem;
+  color: var(--atlas-text-secondary);
+}
+
+.consent {
+  display: grid;
+  gap: var(--atlas-space-4);
+  justify-items: start;
+  max-width: 56ch;
+  padding: var(--atlas-space-6);
+  background: var(--atlas-mist);
+  border-radius: var(--atlas-radius-panel);
+  color: var(--atlas-ink);
+}
+
+.prototype {
+  color: var(--atlas-text-secondary);
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
